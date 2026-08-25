@@ -1,0 +1,759 @@
+/* =========================================================
+   ZIMBABWE ENVIRONMENTAL & SPATIAL MONITORING DASHBOARD
+   Main stylesheet
+   ========================================================= */
+
+
+/* =========================================================
+   1. GLOBAL STYLES
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #f3f7f5;
+    color: #1f332d;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   2. SIDEBAR
+   ========================================================= */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 250px;
+    height: 100vh;
+
+    padding: 28px 18px;
+
+    background-color: #12332d;
+    color: #ffffff;
+
+    display: flex;
+    flex-direction: column;
+
+    z-index: 1000;
+}
+
+
+/* Dashboard logo */
+
+.logo {
+    padding: 0 12px 35px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.logo h2 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.logo span {
+    margin-top: 3px;
+
+    color: #9fc8b8;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   3. NAVIGATION
+   ========================================================= */
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+.navigation a {
+    padding: 13px 15px;
+
+    border-radius: 8px;
+
+    color: #b9ccc5;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.navigation a:hover {
+    background-color: #1d4b40;
+
+    color: #ffffff;
+}
+
+
+/* Active navigation link */
+
+.navigation a.active {
+    background-color: #2d725c;
+
+    color: #ffffff;
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   4. MAIN CONTENT
+   ========================================================= */
+
+.main-content {
+    margin-left: 250px;
+
+    min-height: 100vh;
+
+    padding: 32px 35px;
+}
+
+
+/* =========================================================
+   5. DASHBOARD HEADER
+   ========================================================= */
+
+.dashboard-header {
+    margin-bottom: 28px;
+}
+
+.breadcrumb {
+    margin-bottom: 8px;
+
+    color: #3f8b70;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.2px;
+}
+
+.dashboard-header h1 {
+    color: #173c34;
+
+    font-size: 28px;
+
+    font-weight: 700;
+
+    line-height: 1.25;
+}
+
+.subtitle {
+    margin-top: 7px;
+
+    color: #75847e;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   6. STATISTICS CARDS
+   ========================================================= */
+
+.statistics {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 18px;
+
+    margin-bottom: 22px;
+}
+
+.stat-card {
+    padding: 20px;
+
+    background-color: #ffffff;
+
+    border: 1px solid #e0e9e5;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 4px 14px rgba(22, 58, 48, 0.05);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 7px 20px rgba(22, 58, 48, 0.09);
+}
+
+.stat-card h3 {
+    margin-bottom: 8px;
+
+    color: #71817b;
+
+    font-size: 12px;
+
+    font-weight: 500;
+}
+
+.stat-value {
+    color: #173c34;
+
+    font-size: 24px;
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   7. GENERAL SECTION STYLING
+   ========================================================= */
+
+.map-section,
+.chart-section,
+.about-section {
+    margin-bottom: 22px;
+
+    background-color: #ffffff;
+
+    border: 1px solid #e0e9e5;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 4px 14px rgba(22, 58, 48, 0.05);
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   8. SECTION HEADERS
+   ========================================================= */
+
+.section-header {
+    padding: 20px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+}
+
+.section-header h2,
+.about-section h2 {
+    color: #173c34;
+
+    font-size: 17px;
+
+    font-weight: 650;
+}
+
+.section-header p {
+    margin-top: 4px;
+
+    color: #89958f;
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   9. PROVINCE SEARCH
+   ========================================================= */
+
+.province-search {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+
+    min-width: 190px;
+}
+
+.province-search label {
+    color: #75847e;
+
+    font-size: 10px;
+
+    font-weight: 600;
+}
+
+.province-search select {
+    width: 100%;
+
+    padding: 9px 10px;
+
+    border: 1px solid #d4dfda;
+
+    border-radius: 6px;
+
+    background-color: #ffffff;
+
+    color: #34463f;
+
+    font-size: 11px;
+
+    outline: none;
+
+    cursor: pointer;
+
+    transition: border-color 0.2s ease;
+}
+
+.province-search select:focus {
+    border-color: #4c9a7b;
+}
+
+
+/* =========================================================
+   10. LEAFLET MAP
+   ========================================================= */
+
+#map {
+    width: 100%;
+
+    height: 500px;
+
+    background-color: #e8efec;
+}
+
+
+/* =========================================================
+   11. MAP LEGEND
+   ========================================================= */
+
+.map-legend {
+    position: absolute;
+
+    bottom: 25px;
+    left: 25px;
+
+    z-index: 500;
+
+    min-width: 160px;
+
+    padding: 12px 14px;
+
+    background-color: rgba(255, 255, 255, 0.95);
+
+    border: 1px solid #dce5e1;
+
+    border-radius: 7px;
+
+    box-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.15);
+
+    font-size: 10px;
+}
+
+.map-legend h4 {
+    margin-bottom: 8px;
+
+    color: #28483e;
+
+    font-size: 11px;
+}
+
+.legend-item {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-top: 6px;
+
+    color: #5e6d67;
+}
+
+
+/* Province symbol */
+
+.legend-box {
+    width: 15px;
+    height: 11px;
+
+    display: inline-block;
+
+    background-color: #72ae92;
+
+    border: 1px solid #4b7f6b;
+
+    border-radius: 2px;
+}
+
+
+/* Boundary symbol */
+
+.legend-boundary {
+    width: 15px;
+    height: 11px;
+
+    display: inline-block;
+
+    border: 2px solid #315d4f;
+
+    border-radius: 2px;
+}
+
+
+/* =========================================================
+   12. CHART CONTAINERS
+   ========================================================= */
+
+.chart-container {
+    height: 390px;
+
+    padding: 5px 22px 25px;
+}
+
+
+/* =========================================================
+   13. ABOUT SECTION
+   ========================================================= */
+
+.about-section {
+    padding-bottom: 24px;
+}
+
+.about-section h2 {
+    padding: 20px 20px 10px;
+}
+
+.about-section p {
+    padding: 0 20px;
+
+    margin-bottom: 12px;
+
+    color: #65746e;
+
+    font-size: 12px;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   14. FOOTER
+   ========================================================= */
+
+footer {
+    padding: 20px 5px 5px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    color: #8a9792;
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   15. RESPONSIVE TABLET DESIGN
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    .statistics {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .main-content {
+        padding: 28px 25px;
+    }
+}
+
+
+/* =========================================================
+   16. RESPONSIVE MOBILE DESIGN
+   ========================================================= */
+
+@media (max-width: 750px) {
+
+    .sidebar {
+        position: relative;
+
+        width: 100%;
+
+        height: auto;
+
+        padding: 20px;
+    }
+
+    .logo {
+        padding-bottom: 18px;
+    }
+
+    .navigation {
+        flex-direction: row;
+
+        flex-wrap: wrap;
+    }
+
+    .navigation a {
+        padding: 9px 11px;
+
+        font-size: 12px;
+    }
+
+    .main-content {
+        margin-left: 0;
+
+        padding: 20px 15px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 22px;
+    }
+
+    .statistics {
+        grid-template-columns: 1fr;
+    }
+
+    .section-header {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+    .province-search {
+        width: 100%;
+    }
+
+    #map {
+        height: 420px;
+    }
+
+    .chart-container {
+        height: 320px;
+
+        padding: 5px 15px 20px;
+    }
+
+    footer {
+        flex-direction: column;
+
+        padding-bottom: 15px;
+    }
+}
+
+
+/* =========================================================
+   17. VERY SMALL SCREENS
+   ========================================================= */
+
+@media (max-width: 450px) {
+
+    .navigation {
+        flex-direction: column;
+    }
+
+    .navigation a {
+        width: 100%;
+    }
+
+    .dashboard-header h1 {
+        font-size: 20px;
+    }
+
+    #map {
+        height: 350px;
+    }
+}
+
+/* =========================================================
+   LAND COVER MAP LEGEND
+   ========================================================= */
+
+.landcover-legend {
+    background: rgba(255, 255, 255, 0.96);
+    padding: 12px 14px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+
+    max-height: 360px;
+    max-width: 240px;
+
+    overflow-y: auto;
+
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+
+    line-height: 1.4;
+
+    color: #333;
+}
+
+
+/* Legend heading */
+
+.landcover-legend .legend-title {
+    font-size: 14px;
+    font-weight: 700;
+
+    color: #174d3b;
+
+    margin-bottom: 3px;
+
+    border-bottom: 2px solid #174d3b;
+
+    padding-bottom: 6px;
+}
+
+
+/* Legend subtitle */
+
+.landcover-legend .legend-subtitle {
+    font-size: 10px;
+
+    color: #777;
+
+    margin-bottom: 9px;
+}
+
+
+/* Individual legend item */
+
+.landcover-legend .legend-item {
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    margin-bottom: 6px;
+
+    white-space: nowrap;
+}
+
+
+/* Colour symbol */
+
+.landcover-legend .legend-colour {
+    width: 13px;
+
+    height: 13px;
+
+    min-width: 13px;
+
+    border-radius: 50%;
+
+    border: 2px solid white;
+
+    box-shadow:
+        0 0 0 1px #777;
+
+    display: inline-block;
+}
+
+
+/* Class name */
+
+.landcover-legend .legend-label {
+    color: #333;
+
+    font-size: 11px;
+}
+
+
+/* Hover effect */
+
+.landcover-legend .legend-item:hover {
+    background: #f0f5f2;
+
+    border-radius: 4px;
+
+    padding: 3px;
+
+    cursor: default;
+}
+
+
+/* =========================================================
+   LEGEND SCROLLBAR
+   ========================================================= */
+
+.landcover-legend::-webkit-scrollbar {
+    width: 6px;
+}
+
+
+.landcover-legend::-webkit-scrollbar-track {
+    background: #eeeeee;
+
+    border-radius: 5px;
+}
+
+
+.landcover-legend::-webkit-scrollbar-thumb {
+    background: #6d927f;
+
+    border-radius: 5px;
+}
+
+
+/* =========================================================
+   MOBILE LEGEND
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .landcover-legend {
+
+        max-width: 180px;
+
+        max-height: 250px;
+
+        font-size: 10px;
+
+    }
+
+
+    .landcover-legend .legend-title {
+
+        font-size: 12px;
+
+    }
+
+
+    .landcover-legend .legend-label {
+
+        font-size: 10px;
+
+    }
+
+}

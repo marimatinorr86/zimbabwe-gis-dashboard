@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- =====================================================
+         PAGE INFORMATION
+         ===================================================== -->
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Zimbabwe Environmental & Spatial Monitoring Dashboard
+    </title>
+
+
+    <!-- =====================================================
+         LEAFLET CSS
+         ===================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+
+    <!-- =====================================================
+         CUSTOM CSS
+         ===================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         SIDEBAR
+         ===================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <h2>
+                GeoMonitor Zimbabwe
+            </h2>
+
+            <span>
+                Land-Cover Monitoring
+            </span>
+
+        </div>
+
+
+        <!-- Navigation -->
+
+        <nav class="navigation">
+
+            <a
+                href="#dashboard"
+                class="active"
+            >
+                Dashboard
+            </a>
+
+            <a
+                href="#map-section"
+            >
+                Land-Cover Map
+            </a>
+
+            <a
+                href="#statistics"
+            >
+                Statistics
+            </a>
+
+            <a
+                href="#about"
+            >
+                About
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+         ===================================================== -->
+
+    <main class="main-content" id="dashboard">
+
+
+        <!-- =================================================
+             DASHBOARD HEADER
+             ================================================= -->
+
+        <header class="dashboard-header">
+
+            <div class="breadcrumb">
+                GEOGRAPHIC INFORMATION SYSTEM
+            </div>
+
+
+            <h1>
+                Zimbabwe Environmental & Spatial Monitoring Dashboard
+            </h1>
+
+
+            <p class="subtitle">
+                Interactive visualisation of 2024 in-situ
+                land-cover observations across Zimbabwe.
+            </p>
+
+        </header>
+
+
+
+        <!-- =================================================
+             STATISTICS CARDS
+             ================================================= -->
+
+        <section
+            class="statistics"
+            id="statistics"
+            aria-label="Dashboard statistics"
+        >
+
+
+            <!-- Total Provinces -->
+
+            <div class="stat-card">
+
+                <h3>
+                    Total Provinces
+                </h3>
+
+                <p class="stat-value">
+                    10
+                </p>
+
+            </div>
+
+
+            <!-- Land Area -->
+
+            <div class="stat-card">
+
+                <h3>
+                    Zimbabwe Land Area
+                </h3>
+
+                <p class="stat-value">
+                    390,757 km²
+                </p>
+
+            </div>
+
+
+            <!-- Population -->
+
+            <div class="stat-card">
+
+                <h3>
+                    Population
+                </h3>
+
+                <p class="stat-value">
+                    15.2M
+                </p>
+
+            </div>
+
+
+            <!-- Land-Cover Observations -->
+
+            <div class="stat-card">
+
+                <h3>
+                    Land-Cover Observations
+                </h3>
+
+                <p
+    class="stat-value"
+    id="observationCount"
+>
+    Loading...
+</p>
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             LAND-COVER MAP SECTION
+             ================================================= -->
+
+        <section
+            class="map-section"
+            id="map-section"
+            aria-label="Zimbabwe land-cover observation map"
+        >
+
+
+            <!-- Map header -->
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>
+                        2024 Land-Cover Observation Map
+                    </h2>
+
+                    <p>
+                        Spatial distribution of in-situ
+                        land-cover observations across Zimbabwe.
+                    </p>
+
+                </div>
+
+
+                <!-- Province selector -->
+
+                <div class="province-search">
+
+                    <label for="provinceSearch">
+                        Select Province
+                    </label>
+
+                    <select
+                        id="provinceSearch"
+                        name="provinceSearch"
+                    >
+
+                        <option value="">
+                            Select a province...
+                        </option>
+
+                        <option value="Bulawayo">
+                            Bulawayo
+                        </option>
+
+                        <option value="Harare">
+                            Harare
+                        </option>
+
+                        <option value="Manicaland">
+                            Manicaland
+                        </option>
+
+                        <option value="Mashonaland Central">
+                            Mashonaland Central
+                        </option>
+
+                        <option value="Mashonaland East">
+                            Mashonaland East
+                        </option>
+
+                        <option value="Mashonaland West">
+                            Mashonaland West
+                        </option>
+
+                        <option value="Masvingo">
+                            Masvingo
+                        </option>
+
+                        <option value="Matabeleland North">
+                            Matabeleland North
+                        </option>
+
+                        <option value="Matabeleland South">
+                            Matabeleland South
+                        </option>
+
+                        <option value="Midlands">
+                            Midlands
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- Interactive Leaflet map -->
+
+            <div
+                id="map"
+                aria-label="Interactive map of Zimbabwe"
+            ></div>
+
+
+            <!-- Map legend -->
+
+            <div
+                class="map-legend"
+                aria-label="Map legend"
+            >
+
+                <h4>
+                    Map Information
+                </h4>
+
+                <div class="legend-item">
+
+                    <span class="legend-box"></span>
+
+                    <span>
+                        Province
+                    </span>
+
+                </div>
+
+                <div class="legend-item">
+
+                    <span class="legend-boundary"></span>
+
+                    <span>
+                        Provincial Boundary
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             ENVIRONMENTAL / LAND-COVER STATISTICS
+             ================================================= -->
+
+        <section
+            class="chart-section"
+            id="environment"
+            aria-label="Land-cover observations by class"
+        >
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>
+                        Land-Cover Observations by Class
+                    </h2>
+
+                    <p>
+                        Number of 2024 in-situ observations
+                        recorded for each land-cover class.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="chart-container">
+
+                <canvas
+                    id="environmentChart"
+                    aria-label="Land-cover observations by class chart"
+                ></canvas>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             LAND-COVER DISTRIBUTION CHART
+             ================================================= -->
+
+        <section
+            class="chart-section"
+            id="land-use"
+            aria-label="Land-cover observation distribution"
+        >
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>
+                        Land-Cover Observation Distribution
+                    </h2>
+
+                    <p>
+                        Distribution of observations among
+                        the major land-cover classes.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="chart-container">
+
+                <canvas
+                    id="landUseChart"
+                    aria-label="Land-cover observation distribution chart"
+                ></canvas>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             ABOUT SECTION
+             ================================================= -->
+
+        <section
+            class="about-section"
+            id="about"
+            aria-label="About GeoMonitor Zimbabwe"
+        >
+
+            <h2>
+                About GeoMonitor Zimbabwe
+            </h2>
+
+
+            <p>
+
+                <strong>GeoMonitor Zimbabwe</strong>
+                is an interactive web-based Geographic
+                Information System developed as part of a
+                university Geo Application Development project.
+
+            </p>
+
+
+            <p>
+
+                The application integrates provincial
+                administrative boundaries with 2024 in-situ
+                land-cover observations to provide an
+                interactive spatial view of land-cover
+                information across Zimbabwe.
+
+            </p>
+
+
+            <p>
+
+                The land-cover dataset contains individual
+                spatial observation points recorded during
+                the 2024 rainy season. Each observation contains
+                information such as its geographic location,
+                land-cover class, class number, year and season.
+
+            </p>
+
+
+            <p>
+
+                Users can explore the spatial distribution
+                of different land-cover classes, select
+                individual provinces, inspect observation
+                attributes and view statistical summaries
+                of the dataset.
+
+            </p>
+
+
+            <p>
+
+                The application demonstrates the integration
+                of <strong>HTML, CSS, JavaScript, GeoJSON,
+                Leaflet.js and Chart.js</strong> in the
+                development of an interactive Web GIS
+                application.
+
+            </p>
+
+        </section>
+
+
+
+        <!-- =================================================
+             FOOTER
+             ================================================= -->
+
+        <footer>
+
+            <span>
+                Geo Application Development Project
+            </span>
+
+            <span>
+                GeoMonitor Zimbabwe | Interactive Web GIS Application
+            </span>
+
+        </footer>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         LEAFLET JAVASCRIPT
+         ===================================================== -->
+
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    ></script>
+
+
+
+    <!-- =====================================================
+         CHART.JS
+         ===================================================== -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/chart.js"
+    ></script>
+
+
+
+    <!-- =====================================================
+         CUSTOM JAVASCRIPT
+         ===================================================== -->
+
+    <script
+        src="js/script.js"
+    ></script>
+
+
+</body>
+
+</html>
